@@ -120,24 +120,26 @@
       en: 'After confirming the quote and schedule, pay the deposit; then sketch → color → final delivery.'
     },
 
-    /* ---------- 委托页卡片（01 白底头像用的是站长米画师实价，02-04 为占位）
+    /* ---------- 委托页卡片（04 档均按站主米画师价目表同步）
        价位按语言换算当地货币，汇率基准写在这里，改汇率就改这三对数字：
-       1 CNY = 21 JPY = 0.14 USD（日元取 500 整、美元取 5 整） ---------- */
-    cmCard1Title: { zh: '白底头像', ja: '白背景アイコン', en: 'Flat-color icon' },
-    cmCard1Price: { zh: '¥320-520', ja: '6,500〜11,000円', en: '$45-75' },
-    cmCard1Desc1: { zh: '塑造成仅做如例图所示简单二分', ja: '塗りは例のようにシンプルな二分まで', en: 'Shading kept to the simple two-tone shown' },
-    cmCard1Desc2: { zh: '需要小物添加／抱娃之类的ok', ja: '小物追加・抱っこなどはOK', en: 'Props, plushies and the like are fine' },
-    cmCard2Title: { zh: '半身插画', ja: '半身イラスト', en: 'Half-body illustration' },
-    cmCard2Price: { zh: '¥600-900', ja: '12,500〜19,000円', en: '$85-125' },
-    cmCard2Desc1: { zh: '膝上／腰上半身构图', ja: '腰上〜膝上の半身構図', en: 'Waist-up to knee-up composition' },
-    cmCard2Desc2: { zh: '可按需求加背景与光效', ja: 'ご希望に応じて背景やライティングも', en: 'Backgrounds and lighting available on request' },
-    cmCard3Title: { zh: '全身插画', ja: '全身イラスト', en: 'Full-body illustration' },
-    cmCard3Price: { zh: '¥1000-1500', ja: '21,000〜31,500円', en: '$140-210' },
-    cmCard3Desc1: { zh: '全身构图，含简单背景', ja: '全身構図、簡単な背景付き', en: 'Full body with a simple background' },
-    cmCard3Desc2: { zh: '复杂设定／多套服装另议', ja: '複雑な設定・衣装違いは別途お見積り', en: 'Complex designs or extra outfits quoted separately' },
-    cmCard4Title: { zh: '场景／多人', ja: 'シチュエーション・複数人', en: 'Scene / multiple characters' },
-    cmCard4Desc1: { zh: '横构图场景、双人以上互动', ja: '横長の構図、二人以上の絡み', en: 'Wide compositions, two or more characters' },
-    cmCard4Desc2: { zh: '按复杂度报价，先私信沟通', ja: '複雑さでお見積り、まずはDMで', en: 'Quoted by complexity — DM me first' },
+       1 CNY = 21 JPY = 0.14 USD（日元四舍五入到百位、美元四舍五入到个位） ---------- */
+    cmCard1Title: { zh: "精细半身", ja: "丁寧めの半身", en: "Detailed half-body" },
+    cmCard1Price: { zh: "¥230~300", ja: "4,800〜6,300円", en: "$32–42" },
+    cmCard1Desc1: { zh: "价格区间为单人价，双人需要*2\n例图从新到旧！！", ja: "料金はお一人様分です。2人の場合は*2になります\nサンプルは新しいものから順に掲載しています！！", en: "Prices are per person; for two people, multiply by 2\nExamples are ordered from newest to oldest!!" },
+    cmCard1Desc2: { zh: "虽然是精细半身但是还是会有一点溢色/线头，手工绘画无法避免，不建议完美主义约orz……", ja: "丁寧めの半身ではありますが、それでも多少の色はみ出しや線の乱れは出ます。手描きでは避けられないため、完璧主義の方にはおすすめしませんorz……", en: "Even though this is a detailed half-body, there may still be some color spill or stray lines — unavoidable with hand-drawn art. Not recommended if you are a perfectionist orz…" },
+    cmCard2Title: { zh: "单人胸像", ja: "お一人様向けの胸像", en: "Single-character bust" },
+    cmCard2Price: { zh: "¥180~210", ja: "3,800〜4,400円", en: "$25–29" },
+    cmCard2Desc1: { zh: "大概会画到这个位置！\n标价区间为单人，双人的话也是需要*2哦( *￣ 3￣*)♡", ja: "だいたいこの位置まで描きます！\n料金はお一人様分で、2人の場合も*2になりますよ( *￣ 3￣*)♡", en: "I will roughly draw up to around this point!\nPrices are per person; for two people, it is also ×2 ( *￣ 3￣*)♡" },
+    cmCard2Desc2: { zh: "btw例图好像都是抱着东西的但是避免引起误会：抱娃要加钱哦(;∀;)，当然具体加多少看情况私信！简单的不会加很多", ja: "btw、サンプルはみんな何かしら抱っこしていますが、誤解を招かないよう言っておくと：ぬいぐるみを抱える場合は追加料金です(;∀;)。もちろんいくらかかるかは内容次第なのでDMでご相談ください！簡単なものならそんなに高くなりません", en: "btw, the examples all happen to have someone holding something, but to avoid any misunderstanding: holding a plushie costs extra (;∀;). How much it costs depends on the details, so DM me! Simple ones will not add much" },
+    cmCard3Title: { zh: "钞一个摸鱼头", ja: "課金でお願い！お手軽らくがきヘッド", en: "Paid priority doodle headshot" },
+    cmCard3Price: { zh: "¥70~80", ja: "1,500〜1,700円", en: "$10–11" },
+    cmCard3Desc1: { zh: "其实是橱窗业务而且价格比这里标的低，没钱吃拼好饭的时候会开", ja: "実はショーケース枠の依頼で、そちらの価格のほうがここに載せているものより安いです。安いご飯を食べるお金にも困ったときに開きます", en: "These are actually sold through my showcase slots, and the price there is lower than the one listed here. I open them when I am too broke to afford a cheap meal" },
+    cmCard3Desc2: { zh: "这里标的是钞价，想吃这种但是我没开橱窗的话带邀请也行！", ja: "ここに載っているのは「課金（優先）価格」です。こういうのを描いてほしいけど私がショーケースを開いていない場合は、招待を送ってもらっても大丈夫です！", en: "The price here is the pay-to-prioritize (\"钞\") price. If you would like one of these while my showcase is not open, sending me an invite is fine too!" },
+    cmCard4Title: { zh: "如果你喜欢这种……", ja: "もしこういうのが好きなら……", en: "If you like this kind of thing…" },
+    cmCard4Price: { zh: "¥50~9999", ja: "1,100〜210,000円", en: "$7–1,400" },
+    cmCard4Desc1: { zh: "实验性太强了非常看发挥！！我本人也不能保证一定能画出来……而且基本就是草稿上色不包细化，精细度会非常低", ja: "実験的な要素が強く、そのときのノリ次第なところがかなりあります！！私自身、必ず描けるとは保証できません……しかも基本はラフに色を乗せるだけで、細かい描き込みはしません。完成度はかなり低めです", en: "This is very experimental and depends heavily on my mood and inspiration!! I cannot guarantee that I will be able to draw it… Also, it is basically just a rough sketch with color and no extra refinement, so the level of finish will be very low" },
+    cmCard4Desc2: { zh: "但是设定故事性强能对上我电波的话我完全可以尝试底价接❤️", ja: "でも、設定やストーリー性が強くて私の波長に合うなら、最低価格で挑戦してみるのも全然ありです❤️", en: "However, if the character setting and story are strong and it really clicks with my wavelength, I am totally willing to take it on at the base price ❤️" },
+
     cmLinksTitle: { zh: '联系方式', ja: '連絡先', en: 'Contact' },
 
     /* ---------- 资源页 ---------- */

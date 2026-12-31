@@ -61,79 +61,84 @@ window.CONTENT = {
       "zh": "彩蛋"
     },
     "cmCard1Title": {
-      "zh": "简单的白底胸像/半身",
-      "ja": "シンプルな白背景の胸像／半身",
-      "en": "Simple bust / half-body on white"
+      "zh": "精细半身",
+      "ja": "丁寧めの半身",
+      "en": "Detailed half-body"
     },
     "cmCard1Price": {
-      "zh": "¥120~240",
-      "ja": "2,500〜5,000円",
-      "en": "$17–34"
-    },
-    "cmCard2Title": {
-      "zh": "比较精细的胸像/半身",
-      "ja": "やや描き込みの多い胸像／半身",
-      "en": "More detailed bust / half-body"
+      "zh": "¥230~300",
+      "ja": "4,800〜6,300円",
+      "en": "$32–42"
     },
     "cmCard1Desc1": {
-      "zh": "完成度如图所示，半身底价在160，要画背景/场景价格另算。",
-      "ja": "完成度は画像の通りです。半身の最低価格は160元（約3,400円／約$22）で、背景・シーンの追加は別料金となります。",
-      "en": "The level of finish is as shown. The base price for a half-body is ¥160 CNY (about $22); adding a background/scene is charged separately."
+      "zh": "价格区间为单人价，双人需要*2\n例图从新到旧！！",
+      "ja": "料金はお一人様分です。2人の場合は*2になります\nサンプルは新しいものから順に掲載しています！！",
+      "en": "Prices are per person; for two people, multiply by 2\nExamples are ordered from newest to oldest!!"
     },
     "cmCard1Desc2": {
-      "zh": "需要另外添加小物/抱娃OK，指定动作OK。双人or多人按人数乘算。",
-      "ja": "小物の追加・ぬいぐるみを抱える構図もOK、ポーズ指定もOKです。2人以上の場合は人数分の料金になります。",
-      "en": "Adding small props or a plush to hold is OK, and specifying poses is OK. Two or more characters are charged per person."
+      "zh": "虽然是精细半身但是还是会有一点溢色/线头，手工绘画无法避免，不建议完美主义约orz……",
+      "ja": "丁寧めの半身ではありますが、それでも多少の色はみ出しや線の乱れは出ます。手描きでは避けられないため、完璧主義の方にはおすすめしませんorz……",
+      "en": "Even though this is a detailed half-body, there may still be some color spill or stray lines — unavoidable with hand-drawn art. Not recommended if you are a perfectionist orz…"
+    },
+    "cmCard2Title": {
+      "zh": "单人胸像",
+      "ja": "お一人様向けの胸像",
+      "en": "Single-character bust"
     },
     "cmCard2Price": {
-      "zh": "¥160~220",
-      "ja": "3,500〜4,500円",
-      "en": "$22–31"
+      "zh": "¥180~210",
+      "ja": "3,800〜4,400円",
+      "en": "$25–29"
     },
     "cmCard2Desc1": {
-      "zh": "完成度如图，刻画会稍微精细一点，半身底价要200起算，带背景/场景的话价格也是另算。",
-      "ja": "完成度は画像の通りで、描き込みはやや多めです。半身の最低価格は200元（約4,200円／約$28）からで、背景・シーン付きは別料金となります。",
-      "en": "The finish is as shown, with slightly more detail. A half-body starts at ¥200 CNY (about $28); with a background/scene it is charged separately."
+      "zh": "大概会画到这个位置！\n标价区间为单人，双人的话也是需要*2哦( *￣ 3￣*)♡",
+      "ja": "だいたいこの位置まで描きます！\n料金はお一人様分で、2人の場合も*2になりますよ( *￣ 3￣*)♡",
+      "en": "I will roughly draw up to around this point!\nPrices are per person; for two people, it is also ×2 ( *￣ 3￣*)♡"
     },
     "cmCard2Desc2": {
-      "zh": "需要另外添加小物/抱娃OK，指定动作OK。双人or多人按人数乘算。",
-      "ja": "小物の追加・ぬいぐるみを抱える構図もOK、ポーズ指定もOKです。2人以上の場合は人数分の料金になります。",
-      "en": "Adding small props or a plush to hold is OK, and specifying poses is OK. Two or more characters are charged per person."
+      "zh": "btw例图好像都是抱着东西的但是避免引起误会：抱娃要加钱哦(;∀;)，当然具体加多少看情况私信！简单的不会加很多",
+      "ja": "btw、サンプルはみんな何かしら抱っこしていますが、誤解を招かないよう言っておくと：ぬいぐるみを抱える場合は追加料金です(;∀;)。もちろんいくらかかるかは内容次第なのでDMでご相談ください！簡単なものならそんなに高くなりません",
+      "en": "btw, the examples all happen to have someone holding something, but to avoid any misunderstanding: holding a plushie costs extra (;∀;). How much it costs depends on the details, so DM me! Simple ones will not add much"
     },
     "cmCard3Title": {
-      "zh": "很潦草的插图",
-      "ja": "かなりラフなイラスト",
-      "en": "Very rough illustration"
+      "zh": "钞一个摸鱼头",
+      "ja": "課金でお願い！お手軽らくがきヘッド",
+      "en": "Paid priority doodle headshot"
     },
     "cmCard3Price": {
-      "zh": "¥200~400",
-      "ja": "4,000〜8,500円",
-      "en": "$28–56"
+      "zh": "¥70~80",
+      "ja": "1,500〜1,700円",
+      "en": "$10–11"
     },
     "cmCard3Desc1": {
-      "zh": "精细度低，氛围效果大于精度，完美主义慎重考虑。",
-      "ja": "描き込みは少なめで、精度よりも雰囲気重視です。細部にこだわりたい方はご注意ください。",
-      "en": "Low level of detail — atmosphere matters more than precision. Perfectionists, please think twice."
+      "zh": "其实是橱窗业务而且价格比这里标的低，没钱吃拼好饭的时候会开",
+      "ja": "実はショーケース枠の依頼で、そちらの価格のほうがここに載せているものより安いです。安いご飯を食べるお金にも困ったときに開きます",
+      "en": "These are actually sold through my showcase slots, and the price there is lower than the one listed here. I open them when I am too broke to afford a cheap meal"
     },
     "cmCard3Desc2": {
-      "zh": "可指定场景、动作、想要的氛围。",
-      "ja": "シーン・ポーズ・雰囲気のご指定が可能です。",
-      "en": "You can specify the scene, the pose, and the atmosphere you want."
+      "zh": "这里标的是钞价，想吃这种但是我没开橱窗的话带邀请也行！",
+      "ja": "ここに載っているのは「課金（優先）価格」です。こういうのを描いてほしいけど私がショーケースを開いていない場合は、招待を送ってもらっても大丈夫です！",
+      "en": "The price here is the pay-to-prioritize (\"钞\") price. If you would like one of these while my showcase is not open, sending me an invite is fine too!"
     },
     "cmCard4Title": {
-      "zh": "其他",
-      "ja": "その他",
-      "en": "Others"
+      "zh": "如果你喜欢这种……",
+      "ja": "もしこういうのが好きなら……",
+      "en": "If you like this kind of thing…"
+    },
+    "cmCard4Price": {
+      "zh": "¥50~9999",
+      "ja": "1,100〜210,000円",
+      "en": "$7–1,400"
     },
     "cmCard4Desc1": {
-      "zh": "你想约我其他业务的话可以自带价询问试试看！",
-      "ja": "別の内容をご依頼されたい場合は、ご希望の価格を添えてお問い合わせください！",
-      "en": "If you want to commission something else, feel free to ask with your own price in mind!"
+      "zh": "实验性太强了非常看发挥！！我本人也不能保证一定能画出来……而且基本就是草稿上色不包细化，精细度会非常低",
+      "ja": "実験的な要素が強く、そのときのノリ次第なところがかなりあります！！私自身、必ず描けるとは保証できません……しかも基本はラフに色を乗せるだけで、細かい描き込みはしません。完成度はかなり低めです",
+      "en": "This is very experimental and depends heavily on my mood and inspiration!! I cannot guarantee that I will be able to draw it… Also, it is basically just a rough sketch with color and no extra refinement, so the level of finish will be very low"
     },
     "cmCard4Desc2": {
-      "zh": "（或者看着随便出个价，我看你给的价随机产出，总之就是盲盒XD）",
-      "ja": "（あるいはお任せで価格を決めていただいても構いません。いただいた金額に応じてランダムに制作します、いわゆるガチャですXD）",
-      "en": "(Or just name any price and I'll make something random based on it — basically a blind box XD)"
+      "zh": "但是设定故事性强能对上我电波的话我完全可以尝试底价接❤️",
+      "ja": "でも、設定やストーリー性が強くて私の波長に合うなら、最低価格で挑戦してみるのも全然ありです❤️",
+      "en": "However, if the character setting and story are strong and it really clicks with my wavelength, I am totally willing to take it on at the base price ❤️"
     },
     "bio": {
       "zh": "18↑一般通过十八线低精力画手兼自宅警备员。此网站为个人网站，资源分享/个人博客/委托价目都会放在这里。祝游玩愉快☆",
@@ -146,36 +151,30 @@ window.CONTENT = {
     "cards": [
       {
         "shots": [
-          "picture/插画53.jpg",
-          "picture/插画57.jpg",
-          "picture/插画54.jpg"
-        ]
-      },
-      {
-        "shots": [
+          "uploads/20270101-mhs-halfbody-01.png",
+          "uploads/20270101-mhs-halfbody-02.jpg",
           "picture/插画34-RE.png",
-          "uploads/20261018-35-cf2c26.png",
-          "uploads/20261018-67-2bed88.jpg"
+          "uploads/20270101-mhs-halfbody-04.png"
         ]
       },
       {
         "shots": [
-          "uploads/20261018-62-82f31f.png",
-          "picture/插画31.png",
-          {
-            "src": "uploads/20261018-retouch_2025062900192397-bae7e3.jpg",
-            "r": "4:3",
-            "zoom": 1.1,
-            "cx": 0.455,
-            "cy": 0.478
-          }
+          "uploads/20261018-67-2bed88.jpg",
+          "uploads/20270101-mhs-bust-02.png"
         ]
       },
       {
         "shots": [
-          "uploads/20261018-38-506427.png",
-          "uploads/20261018-28-3039b0.png",
-          "uploads/20261018-28-1-096b32.png"
+          "uploads/20270101-mhs-doodle-01.jpg",
+          "uploads/20270101-mhs-doodle-02.jpg",
+          "uploads/20270101-mhs-doodle-03.png",
+          "uploads/20270101-mhs-doodle-04.png"
+        ]
+      },
+      {
+        "shots": [
+          "uploads/20270101-mhs-special-01.png",
+          "picture/插画31.png"
         ]
       }
     ]
