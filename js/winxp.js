@@ -850,17 +850,7 @@
     tickClock();
     setInterval(tickClock, 15000);
 
-    /* 例图裁剪：按图片自然宽高比自动判定 竖3:4 / 方1:1 / 横4:3（不写死比例字段，将来编辑器接管也不用改） */
-    document.querySelectorAll('.cm-card-shots img').forEach(function (im) {
-      function fix() {
-        if (!im.naturalWidth || !im.naturalHeight) return;
-        var r = im.naturalWidth / im.naturalHeight;
-        im.classList.toggle('ratio-sq', r > 0.9 && r < 1.15);
-        im.classList.toggle('ratio-land', r >= 1.15);
-      }
-      if (im.complete) fix();
-      im.addEventListener('load', fix);
-    });
+    /* 委托页例图由 js/content-render.js 的 CMShotLayout 按原图比例排成等高行（不再按固定槽位比例裁剪） */
 
     document.addEventListener('langchange', function () {
       relabelTasks();

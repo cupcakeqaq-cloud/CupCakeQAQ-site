@@ -1,6 +1,6 @@
 /* 把 js/content.js 的数据渲染进页面（数据的消费者，不含数据）
    加载顺序必须是：js/i18n.js → js/content.js → 本文件 → js/config.js → js/winxp.js …
-   本文件在解析期同步跑完，所以 js/winxp.js 的 boot() 量例图比例时 DOM 已经定型。 */
+   本文件在解析期同步跑完；例图会按原图比例包成等高行，图片加载完成后自动重算。 */
 (function () {
   var C = window.CONTENT;
   if (!C) return;
@@ -109,6 +109,147 @@
       box.appendChild(a);
     });
   });
+
+  /* ── 3b. 例图排布：同一档例图按原图比例自适应排成等高行（完整展示，不裁切）
+       桌面端一行最多 4 张，窄屏（≤700px，同 CSS 断点）一行最多 2 张。
+       张数超出一行时按行数均衡拆分（如 5 张 → 3+2，6 张 → 3+3）。
+       行高 = (容器宽 - 间距) / 该行宽高比之和，每张图 flex-grow = 自身宽高比，
+       因此同一行等高、宽度按原图比例分配；懒加载图片加载后再重算。
+       裁剪项（a.crop，后台存了 r/zoom/cx/cy）以裁剪槽位比例参与排布。 ── */
+  var SHOT_GAP = 10;
+  var SHOT_COLS_DESKTOP = 4;
+  var SHOT_COLS_MOBILE = 2;
+  var SHOT_MAX_ROW_H = 560;
+  var SHOT_FALLBACK_AR = 0.75;
+
+  function splitRows(n, cols) {
+    if (!(n > 0)) return [];
+    cols = Math.max(1, cols | 0);
+    var rowCount = Math.ceil(n / cols);
+    var base = Math.floor(n / rowCount), extra = n % rowCount;
+    var out = [];
+    for (var i = 0; i < rowCount; i++) out.push(base + (i < extra ? 1 : 0));
+    return out;
+  }
+  function shotColumns() {
+    try {
+      if (window.matchMedia) {
+        return window.matchMedia('(max-width: 700px)').matches ? SHOT_COLS_MOBILE : SHOT_COLS_DESKTOP;
+      }
+    } catch (e) {}
+    return (window.innerWidth || 1024) <= 700 ? SHOT_COLS_MOBILE : SHOT_COLS_DESKTOP;
+  }
+  function ratioFromCss(v) {
+    var p = String(v == null ? '' : v).split('/');
+    if (p.length !== 2) return 0;
+    var a = parseFloat(p[0]), b = parseFloat(p[1]);
+    return (a > 0 && b > 0 && isFinite(a) && isFinite(b)) ? a / b : 0;
+  }
+  function shotAspect(a) {
+    if (a.classList && a.classList.contains('crop')) {
+      var slot = ratioFromCss(a.style.aspectRatio);
+      if (slot) return slot;
+    }
+    var im = a.querySelector('img');
+    if (im && im.naturalWidth && im.naturalHeight) return im.naturalWidth / im.naturalHeight;
+    return SHOT_FALLBACK_AR;
+  }
+  function groupShots(box, cols) {
+    var anchors = Array.prototype.slice.call(box.querySelectorAll('a'));
+    if (!anchors.length) return;
+    if (box.getAttribute('data-cm-cols') === String(cols) && box.querySelector('.cm-shot-row')) return;
+    var counts = splitRows(anchors.length, cols), k = 0;
+    box.innerHTML = '';
+    counts.forEach(function (cnt) {
+      var row = document.createElement('div');
+      row.className = 'cm-shot-row';
+      for (var j = 0; j < cnt; j++) row.appendChild(anchors[k++]);
+      box.appendChild(row);
+    });
+    box.setAttribute('data-cm-cols', String(cols));
+  }
+  function layoutBox(box) {
+    var W = box.clientWidth || 0;
+    if (!(W > 0)) return;
+    var rows = box.querySelectorAll('.cm-shot-row');
+    Array.prototype.forEach.call(rows, function (row) {
+      var items = Array.prototype.slice.call(row.querySelectorAll('a'));
+      if (!items.length) return;
+      var sum = 0;
+      items.forEach(function (a) {
+        var ar = shotAspect(a);
+        if (!(ar > 0)) ar = SHOT_FALLBACK_AR;
+        a.style.flexGrow = String(ar);
+        sum += ar;
+      });
+      var gaps = SHOT_GAP * (items.length - 1);
+      var h = (W - gaps) / sum;
+      if (!(h > 0)) return;
+      var capped = false;
+      if (h > SHOT_MAX_ROW_H) { h = SHOT_MAX_ROW_H; capped = true; }
+      row.style.height = h.toFixed(3) + 'px';
+      if (capped) {
+        /* 单张/很少几张时限制行高，行宽按比例收窄并居中，避免整屏巨图 */
+        row.style.width = (h * sum + gaps).toFixed(3) + 'px';
+        row.style.marginLeft = 'auto';
+        row.style.marginRight = 'auto';
+      } else {
+        row.style.width = '100%';
+        row.style.marginLeft = '';
+        row.style.marginRight = '';
+      }
+    });
+  }
+  function layoutAllShots() {
+    var cols = shotColumns();
+    var boxes = document.querySelectorAll('.cm-card-shots');
+    Array.prototype.forEach.call(boxes, function (box) {
+      groupShots(box, cols);
+      layoutBox(box);
+    });
+  }
+  var shotRaf = 0, shotTimer = 0;
+  function scheduleShotLayout() {
+    if (typeof window.requestAnimationFrame === 'function') {
+      if (shotRaf) return;
+      shotRaf = window.requestAnimationFrame(function () { shotRaf = 0; layoutAllShots(); });
+    } else {
+      if (shotTimer) return;
+      shotTimer = setTimeout(function () { shotTimer = 0; layoutAllShots(); }, 60);
+    }
+  }
+  function initShotLayout() {
+    var boxes = document.querySelectorAll('.cm-card-shots');
+    if (!boxes.length) return;
+    Array.prototype.forEach.call(boxes, function (box) {
+      Array.prototype.forEach.call(box.querySelectorAll('img'), function (im) {
+        if (im.complete && im.naturalWidth) return;
+        im.addEventListener('load', scheduleShotLayout);
+        im.addEventListener('error', scheduleShotLayout);
+      });
+      if (typeof window.ResizeObserver === 'function' && !box.__cmRO) {
+        box.__cmRO = new window.ResizeObserver(scheduleShotLayout);
+        box.__cmRO.observe(box);
+      }
+    });
+    layoutAllShots();
+    if (!window.__cmShotResizeBound) {
+      window.__cmShotResizeBound = true;
+      window.addEventListener('resize', scheduleShotLayout);
+    }
+    if (!window.__cmShotLangBound) {
+      window.__cmShotLangBound = true;
+      document.addEventListener('langchange', scheduleShotLayout);
+    }
+  }
+  window.CMShotLayout = {
+    splitRows: splitRows,
+    shotColumns: shotColumns,
+    groupShots: groupShots,
+    layoutBox: layoutBox,
+    layoutAll: layoutAllShots
+  };
+  initShotLayout();
 
   /* ── 4. 资源页下载项（items 为空 = 保留 HTML 里写死的那条） ── */
   var rs = C.resources || {};
